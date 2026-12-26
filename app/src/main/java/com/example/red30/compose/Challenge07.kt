@@ -83,7 +83,8 @@ fun Challenge07(modifier: Modifier = Modifier) {
 }
 
 //Write Preview
-@Preview(showBackground = true)
+@Preview(showBackground = true,
+    showSystemUi = true)
 @Composable
 fun Challenge07Preview() {
     Challenge07()
