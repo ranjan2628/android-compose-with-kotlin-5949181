@@ -86,32 +86,49 @@ import com.example.red30.R
  *  PREVIEWS          @PreviewParameter       Injects sample data providers into composable previews.
  *
  * ------------------------------------------------------------------------------------
- * 4. THE 5 GOLDEN RULES OF JETPACK COMPOSE FOR XML DEVELOPERS
+ * 4. THE 10 GOLDEN RULES OF JETPACK COMPOSE (BEGINNER TO EXPERT)
  * ------------------------------------------------------------------------------------
  *
- * RULE 1: Say "Bye-bye" to ConstraintLayout as your default!
- *   In XML, nested layouts caused multi-pass measurement penalties, making ConstraintLayout mandatory.
- *   In Compose, the layout engine is single-pass and handles nested Rows and Columns
- *   with zero performance penalty! Use Row, Column, and Box first.
+ * RULE 1: Layout Selection — Prefer Row, Column & Box over ConstraintLayout!
+ *   Compose single-pass layout engine makes nested Rows/Columns performant without multi-pass XML penalties.
+ *   Use ConstraintLayout only for complex dynamic constraints.
  *
- * RULE 2: Modifier Order Matters!
- *   Modifiers execute sequentially in order of invocation:
- *   - Modifier.padding(16.dp).background(Color.Red) -> Padding is OUTSIDE (Margin effect).
- *   - Modifier.background(Color.Red).padding(16.dp) -> Padding is INSIDE (Padding effect).
+ * RULE 2: Modifier Sequential Ordering Matters!
+ *   Modifiers execute top-to-bottom in order of invocation:
+ *   - Modifier.padding(16.dp).background(Color.Red) -> Outer Margin effect.
+ *   - Modifier.background(Color.Red).padding(16.dp) -> Inner Padding effect.
  *
- * RULE 3: Always consume Scaffold inner padding!
- *   Scaffold content lambdas provide `innerPadding: PaddingValues`.
- *   Always pass `Modifier.padding(innerPadding)` to your root layout to prevent your UI
- *   from drawing underneath system status bars, navigation bars, or notch cutouts.
+ * RULE 3: Inset Safety — Always Consume Scaffold Padding!
+ *   Scaffold provides `innerPadding: PaddingValues`. Pass `Modifier.padding(innerPadding)` to root layouts
+ *   to guarantee status bar, navigation bar, and notch cutout safety.
  *
- * RULE 4: Spacers require layout sizing modifiers, NOT padding!
+ * RULE 4: Sizing vs Spacing — Spacers Need Height/Width, Not Padding!
  *   Use `Spacer(modifier = Modifier.height(16.dp))` or `width(16.dp)`.
- *   `Spacer(modifier = Modifier.padding(16.dp))` leaves intrinsic dimensions as 0.dp!
+ *   Using `Spacer(modifier = Modifier.padding(16.dp))` leaves intrinsic size as 0.dp.
  *
- * RULE 5: Never hardcode Colors or Font Sizes!
- *   Avoid `Color(0xFF...)` or static `colorResource(R.color.md_theme_secondary)`.
- *   Always reference `MaterialTheme.colorScheme.secondary`, `onSurface`, `primary`, etc.
- *   This ensures your UI automatically adapts to Dark Mode and dynamic system themes!
+ * RULE 5: Material Design System — Never Hardcode Colors, Fonts, or Shapes!
+ *   Always reference `MaterialTheme.colorScheme.secondary`, `MaterialTheme.typography`, and `MaterialTheme.shapes`.
+ *   This ensures automatic Dark Mode, light mode, and system accessibility compatibility.
+ *
+ * RULE 6: State Hoisting & Unidirectional Data Flow (UDF)!
+ *   Pass state DOWN via values (`value: T`); pass events UP via lambdas (`onValueChange: (T) -> Unit`).
+ *   Keep UI composables stateless for maximum testability and reusability.
+ *
+ * RULE 7: State Preservation — `remember` vs `rememberSaveable`!
+ *   Use `remember` for transient state during recomposition.
+ *   Use `rememberSaveable` for state that must survive screen rotations and process death.
+ *
+ * RULE 8: Efficient Lists — Always Use `LazyColumn`/`LazyRow` with `key()`!
+ *   Never use `Column` + `verticalScroll()` for long dynamic lists. Use `LazyColumn` and provide stable
+ *   item `key` parameters so Compose recycles items efficiently.
+ *
+ * RULE 9: Recomposition Performance — Defer Fast-Changing State Reads!
+ *   Never read rapidly changing state (like scroll offset or animation timers) directly in composition.
+ *   Defer reads to layout/draw phases using lambda modifiers (e.g. `Modifier.offset { IntOffset(x.value, 0) }`).
+ *
+ * RULE 10: Side Effect Safety — Never Mutate State Directly in Composable Bodies!
+ *   Side effects (network calls, DB queries, state mutations) must never run bare inside a composable function body.
+ *   Always encapsulate them inside `LaunchedEffect`, `DisposableEffect`, or ViewModel handlers.
  * ====================================================================================
  */
 
