@@ -46,6 +46,8 @@ fun DesignInCompose(){
 
         Text("Text3")
 
+        Text("Text3")
+
     }
 
 
