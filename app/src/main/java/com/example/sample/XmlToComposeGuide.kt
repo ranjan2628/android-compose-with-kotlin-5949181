@@ -66,12 +66,31 @@ import com.example.red30.R
  *  android:background="@color/..."      Modifier.background(MaterialTheme.colorScheme.surface)
  *
  * ------------------------------------------------------------------------------------
- * 3. THE 5 GOLDEN RULES OF JETPACK COMPOSE FOR XML DEVELOPERS
+ * 3. MANDATORY KEYWORDS & CONCEPTS CHEAT SHEET
+ * ------------------------------------------------------------------------------------
+ *
+ *  CATEGORY          KEYWORD / CONCEPT       WHAT IT DOES & WHEN TO USE IT
+ *  ---------------   ---------------------   --------------------------------------------------
+ *  STATE             mutableStateOf(x)       Creates observable state. Changing x triggers recomposition.
+ *  STATE             remember { ... }        Preserves state across recompositions (resets on rotation).
+ *  STATE             rememberSaveable { .. } Preserves state across configuration changes (survives rotation).
+ *  STATE HOISTING    State Hoisting          Pattern: Pass state down via value, pass events up via lambda.
+ *  SIDE EFFECTS      LaunchedEffect(key)     Runs suspend function coroutines when key changes or enters composition.
+ *  SIDE EFFECTS      DisposableEffect(key)   Runs cleanup logic (onDispose) when composable leaves UI tree.
+ *  SIDE EFFECTS      derivedStateOf { ... }  Calculates derived state only when inputs change (prevents extra recompositions).
+ *  PERFORMANCE       LazyColumn / LazyRow    Efficient list rendering (RecyclerView equivalent). Recycles off-screen items.
+ *  PERFORMANCE       key(id) { ... }         Helps Compose identify items in lists during structural changes.
+ *  THEMING           MaterialTheme.colorScheme Theme palette tokens (primary, secondary, surface, background).
+ *  THEMING           MaterialTheme.typography  Dynamic typography scales (headlineLarge, titleMedium, bodyLarge).
+ *  PREVIEWS          @Preview(showSystemUi)  Renders Android status & navigation bars in design view.
+ *  PREVIEWS          @PreviewParameter       Injects sample data providers into composable previews.
+ *
+ * ------------------------------------------------------------------------------------
+ * 4. THE 5 GOLDEN RULES OF JETPACK COMPOSE FOR XML DEVELOPERS
  * ------------------------------------------------------------------------------------
  *
  * RULE 1: Say "Bye-bye" to ConstraintLayout as your default!
- *   In XML, nested layouts (e.g. nested LinearLayouts) caused severe multi-pass measurement
- *   performance penalties, making ConstraintLayout mandatory.
+ *   In XML, nested layouts caused multi-pass measurement penalties, making ConstraintLayout mandatory.
  *   In Compose, the layout engine is single-pass and handles nested Rows and Columns
  *   with zero performance penalty! Use Row, Column, and Box first.
  *
