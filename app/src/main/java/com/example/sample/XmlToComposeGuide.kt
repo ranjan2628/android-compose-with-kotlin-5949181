@@ -129,6 +129,16 @@ import com.example.red30.R
  * RULE 10: Side Effect Safety — Never Mutate State Directly in Composable Bodies!
  *   Side effects (network calls, DB queries, state mutations) must never run bare inside a composable function body.
  *   Always encapsulate them inside `LaunchedEffect`, `DisposableEffect`, or ViewModel handlers.
+ *
+ * ------------------------------------------------------------------------------------
+ * 5. THEMING & STYLING IN COMPOSE (VS XML) — KEY TAKEAWAYS
+ * ------------------------------------------------------------------------------------
+ * - M3 Theming with Kotlin: Unlike the traditional XML View system, Compose defines app themes using
+ *   Kotlin classes for ColorScheme, Shapes, and Typography, allowing for declarative customization.
+ * - Theme Builder Utility: You can use the Material Design Theme Builder to select key colors and fonts,
+ *   which automatically generates the necessary Kotlin files (color, type, theme) for your project.
+ * - Dynamic Application: The generated AppTheme composable checks for light/dark modes and dynamic
+ *   coloring support, passing these settings to MaterialTheme to style your UI elements consistently throughout the app.
  * ====================================================================================
  */
 
@@ -168,7 +178,7 @@ fun XmlToComposeDemoScreen(modifier: Modifier = Modifier) {
                         modifier = Modifier.weight(1f),
                         color = MaterialTheme.colorScheme.secondary,
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.headlineMedium
+                        style = MaterialTheme.typography.headlineMedium,
                     )
                 }
             }
