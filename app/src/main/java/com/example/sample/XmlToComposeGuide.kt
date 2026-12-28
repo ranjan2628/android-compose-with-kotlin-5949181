@@ -232,7 +232,9 @@ fun XmlToComposeDemoScreenPreview() {
 fun CustomPurpleTheme(content: @Composable () -> Unit) {
     val customColorScheme = MaterialTheme.colorScheme.copy(
         primary = Color(0xFF800080),       // Custom purple
-        onPrimary = Color.White
+        onPrimary = Color.White, //font color,
+        onSecondary = Color.Black,
+        onPrimaryContainer = Color.Black
     )
     MaterialTheme(
         colorScheme = customColorScheme,
