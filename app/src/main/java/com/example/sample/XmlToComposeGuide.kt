@@ -10,15 +10,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -139,6 +144,13 @@ import com.example.red30.R
  *   which automatically generates the necessary Kotlin files (color, type, theme) for your project.
  * - Dynamic Application: The generated AppTheme composable checks for light/dark modes and dynamic
  *   coloring support, passing these settings to MaterialTheme to style your UI elements consistently throughout the app.
+
+ * - Creating a Custom Theme: You can define a new composable function to handle specific color schemes,
+ *   allowing you to apply a unique style (like a custom purple button) to a specific section of your layout instead of the default system theme.
+ * - Using CompositionLocals: This tool lets you share data, like text styles, down the composition tree
+ *   without passing parameters. It's ideal for applying specific styles (like cursive fonts or bold weights) to individual components without affecting the rest of the UI.
+ * - Direct Color Definition: You can create color instances directly using hex values, though defining
+ *   colors in your theme is recommended for better maintainability in larger applications.
  * ====================================================================================
  */
 
@@ -204,5 +216,93 @@ fun XmlToComposeDemoScreen(modifier: Modifier = Modifier) {
 fun XmlToComposeDemoScreenPreview() {
     MaterialTheme {
         XmlToComposeDemoScreen()
+    }
+}
+
+// ====================================================================================
+// PRACTICAL EXAMPLES FOR THEMING, COMPOSITION LOCALS & DIRECT COLORS
+// ====================================================================================
+
+/**
+ * EXAMPLE 1: Creating a Custom Theme Composable
+ * Defines a local sub-theme composable to override colors/styles for a specific UI section
+ * (e.g. a custom purple button layout) without affecting the root application theme.
+ */
+@Composable
+fun CustomPurpleTheme(content: @Composable () -> Unit) {
+    val customColorScheme = MaterialTheme.colorScheme.copy(
+        primary = Color(0xFF800080),       // Custom purple
+        onPrimary = Color.White
+    )
+    MaterialTheme(
+        colorScheme = customColorScheme,
+        content = content
+    )
+}
+
+/**
+ * EXAMPLE 2: Using CompositionLocals
+ * Demonstrates passing UI styling (like LocalTextStyle) implicitly down the composition tree
+ * without passing explicit parameters to child composables.
+ */
+@Composable
+fun CompositionLocalStyleDemo() {
+    val boldCursiveTextStyle = MaterialTheme.typography.bodyLarge.copy(
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFF6200EE)
+    )
+
+    // All composables inside this provider block automatically inherit the custom style
+    CompositionLocalProvider(LocalTextStyle provides boldCursiveTextStyle) {
+        Column {
+            Text("This text inherits bold purple style implicitly via CompositionLocal!")
+            Text("Child text elements also inherit it automatically.")
+        }
+    }
+}
+
+/**
+ * EXAMPLE 3: Direct Color Definition vs Theme Token Usage
+ * Direct hex instantiation is possible with Color(0xFFRRGGBB), though theme references
+ * are preferred for app-wide maintainability and automatic dark mode support.
+ */
+@Composable
+fun DirectColorDemo() {
+    // Direct color instantiation using hex ARGB format (0xFF = 100% Alpha)
+    val customTealColor = Color(0xFF008080)
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Direct color usage
+        Text(text = "Direct Hex Color", color = customTealColor)
+
+        // Recommended: Theme token color usage
+        Text(text = "Theme Palette Color", color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+/**
+ * Preview illustrating the custom theme, CompositionLocal styling, and direct colors.
+ */
+@Preview(showBackground = true)
+@Composable
+fun ThemingConceptsDemoPreview() {
+    MaterialTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Section 1: Custom Purple Sub-Theme
+            CustomPurpleTheme {
+                Button(onClick = { }) {
+                    Text("Custom Purple Theme Button")
+                }
+            }
+
+            // Section 2: CompositionLocal Implicit Styling
+            CompositionLocalStyleDemo()
+
+            // Section 3: Direct Hex Color vs Theme Token
+            DirectColorDemo()
+        }
     }
 }
