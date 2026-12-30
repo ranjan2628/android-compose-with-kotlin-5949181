@@ -1,3 +1,29 @@
+/**
+ * ====================================================================================
+ * JETPACK COMPOSE PRACTICE & LEARNING GUIDE
+ * ====================================================================================
+ *
+ * CORE COMPOSE ARCHITECTURE & PATTERNS:
+ *
+ * 1. STATE MANAGEMENT & UNIDIRECTIONAL DATA FLOW (UDF)
+ *    - State Hoisting: Keep state in parent composables and pass values down to children.
+ *    - Event Handling: Pass lambda callbacks upward from child composables to handle user actions.
+ *    - Key APIs: `remember`, `mutableStateOf`, `by` property delegate.
+ *
+ * 2. COMPOSABLE LAYOUTS & CONTAINERS
+ *    - Slot Layouts: `Scaffold` and consuming `PaddingValues` (`innerPadding`).
+ *    - Lazy Lists & Grids: `LazyColumn`, `LazyVerticalGrid`, `GridCells.Adaptive`.
+ *    - Layout Modifiers: `Modifier.fillMaxSize()`, `Modifier.weight(1f)`, `Modifier.padding()`.
+ *
+ * 3. MATERIAL DESIGN 3 THEMING & STYLING
+ *    - Color Scheme: `MaterialTheme.colorScheme` (Primary, Secondary, Surface, Tertiary, etc.).
+ *    - Typography & Shapes: `MaterialTheme.typography`, `MaterialTheme.shapes`.
+ *    - Material 3 Components: `Scaffold`, `TopAppBar`, `TextField`, `Button`, `Box`.
+ *
+ * 4. PREVIEWS & TOOLING
+ *    - `@Preview`: Visualizing composables inside Android Studio preview pane.
+ * ====================================================================================
+ */
 package com.example.sample
 
 import androidx.compose.foundation.background
@@ -32,7 +58,7 @@ import androidx.compose.ui.unit.dp
 import com.example.red30.compose.ui.theme.Red30TechTheme
 
 @Composable
-private fun Challenge0305(
+fun Challenge0305(
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -50,7 +76,8 @@ private fun Challenge0305(
                 "California",
                 "Maine",
                 "Utah",
-                "Washington"
+                "Washington",
+                "Ranjan"
             )
         }
         var guess by remember { mutableStateOf("") }
@@ -59,18 +86,25 @@ private fun Challenge0305(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(innerPadding)
                 .padding(16.dp)
         ) {
             EnterGuess(
-                modifier = Modifier.padding(innerPadding),
                 guess = guess,
+                onGuessChange = { guess = it },
                 checkGuess = {
-                    guessedState = states.find { it.contains(guess, ignoreCase = true) }
-                    guess = ""
+                    if (guess.isNotBlank()) {
+                        guessedState = states.find { it.contains(guess.trim(), ignoreCase = true) }
+                        guess = ""
+                    }
                 },
             )
             Spacer(modifier = Modifier.height(24.dp))
-            DisplayStates(states = states, guessedState = guessedState)
+            DisplayStates(
+                modifier = Modifier.weight(1f),
+                states = states,
+                guessedState = guessedState
+            )
         }
     }
 }
@@ -79,8 +113,8 @@ private fun Challenge0305(
 private fun EnterGuess(
     modifier: Modifier = Modifier,
     guess: String,
+    onGuessChange: (String) -> Unit,
     checkGuess: () -> Unit,
-    // TODO: update
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -89,17 +123,14 @@ private fun EnterGuess(
     ) {
         TextField(
             value = guess,
-            onValueChange = {
-                // TODO: update
-            },
+            onValueChange = onGuessChange,
+            enabled = true,
             placeholder = { Text("Enter a state") },
             maxLines = 1
         )
         Spacer(modifier = Modifier.height(24.dp))
         Button(
-            onClick = {
-                // TODO: update
-            }
+            onClick = checkGuess
         ) {
             Text(
                 text = "Make your guess",
