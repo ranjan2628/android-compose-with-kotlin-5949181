@@ -1,29 +1,84 @@
 /**
  * ====================================================================================
- * JETPACK COMPOSE PRACTICE & LEARNING GUIDE
+ * JETPACK COMPOSE & KOTLIN STUDY GUIDE & PRACTICE ROADMAP
  * ====================================================================================
  *
- * CORE COMPOSE ARCHITECTURE & PATTERNS:
+ * 1. CORE COMPOSE ARCHITECTURE & PATTERNS DEMONSTRATED IN THIS FILE:
  *
- * 1. STATE MANAGEMENT & UNIDIRECTIONAL DATA FLOW (UDF)
- *    - State Hoisting: Keep state in parent composables and pass values down to children.
- *    - Event Handling: Pass lambda callbacks upward from child composables to handle user actions.
- *    - Key APIs: `remember`, `mutableStateOf`, `by` property delegate.
+ *    A. STATE MANAGEMENT & UNIDIRECTIONAL DATA FLOW (UDF):
+ *       - State Flows Down: Parent (Challenge0305) holds mutable state and passes values down to children.
+ *       - Events Flow Up: Child (EnterGuess) notifies parent via lambda callbacks (onGuessChange, checkGuess).
+ *       - Key APIs: `remember`, `mutableStateOf`, `by` property delegate.
+ *       - Callbacks: `onGuessChange: (String) -> Unit` (passes typed text up), `checkGuess: () -> Unit` (triggers check).
  *
- * 2. COMPOSABLE LAYOUTS & CONTAINERS
- *    - Slot Layouts: `Scaffold` and consuming `PaddingValues` (`innerPadding`).
- *    - Lazy Lists & Grids: `LazyColumn`, `LazyVerticalGrid`, `GridCells.Adaptive`.
- *    - Layout Modifiers: `Modifier.fillMaxSize()`, `Modifier.weight(1f)`, `Modifier.padding()`.
+ *    B. KOTLIN COLLECTION SEARCH LOGIC:
+ *       - `states.find { it.contains(guess, ignoreCase = true) }`:
+ *         - `.find { }` iterates through list and returns first matching element or `null`.
+ *         - `it` represents each item in `states`.
+ *         - `it.contains(guess, ignoreCase = true)` checks substring match ignoring case.
  *
- * 3. MATERIAL DESIGN 3 THEMING & STYLING
- *    - Color Scheme: `MaterialTheme.colorScheme` (Primary, Secondary, Surface, Tertiary, etc.).
- *    - Typography & Shapes: `MaterialTheme.typography`, `MaterialTheme.shapes`.
- *    - Material 3 Components: `Scaffold`, `TopAppBar`, `TextField`, `Button`, `Box`.
+ *    C. COMPOSABLE LAYOUTS & CONTAINERS:
+ *       - `Scaffold` & `innerPadding`: Handles system bars/TopAppBar offsets so content isn't overlapped.
+ *       - `LazyVerticalGrid`: Efficient scrollable grid container.
+ *       - `GridCells.Adaptive(minSize = 120.dp)`: Dynamically calculates column count based on available width.
+ *       - `Modifier.weight(1f)`: Bounds scrollable views inside Column containers.
  *
- * 4. PREVIEWS & TOOLING
- *    - `@Preview`: Visualizing composables inside Android Studio preview pane.
+ * ====================================================================================
+ * 2. KOTLIN PREREQUISITES ROADMAP (MASTER THESE BEFORE COMPOSE):
+ *
+ *    1. Lambdas & Higher-Order Functions:
+ *       - Function types: `(String) -> Unit`, `() -> Unit`
+ *       - Implicit `it` parameter & trailing lambda syntax `{ ... }`
+ *    2. Collection Operations:
+ *       - `.find { }`, `.filter { }`, `.map { }`, `.any { }`
+ *    3. Null Safety & Nullable Types:
+ *       - `String?`, safe call `?.`, Elvis operator `?:`
+ *    4. Property Delegates:
+ *       - `var state by remember { mutableStateOf(...) }`
+ *
+ * ====================================================================================
+ * 3. ALL 100% FREE LEARNING WEBSITES & RESOURCES:
+ *
+ *    A. OFFICIAL GOOGLE & JETBRAINS PLATFORMS:
+ *       - Android Basics with Compose Course:
+ *         https://developer.android.com/courses/android-basics-compose/course
+ *       - Kotlin Koans (Interactive Browser Practice):
+ *         https://play.kotlinlang.org/koans
+ *       - Kotlin Playground (Browser Compiler):
+ *         https://play.kotlinlang.org
+ *       - Android Codelabs (Guided Tutorials):
+ *         https://developer.android.com/codelabs
+ *       - State in Jetpack Compose Codelab:
+ *         https://developer.android.com/codelabs/jetpack-compose-state
+ *
+ *    B. INTERACTIVE PRACTICE PLATFORMS:
+ *       - Exercism Kotlin Track (Free Mentor Feedback):
+ *         https://exercism.org/tracks/kotlin
+ *       - Codewars (Kotlin Katas):
+ *         https://www.codewars.com
+ *       - LeetCode (Kotlin Problem Solving):
+ *         https://leetcode.com
+ *
+ *    C. BEST FREE YOUTUBE CHANNELS:
+ *       - Philipp Lackner: https://www.youtube.com/@PhilippLackner
+ *       - Android Developers (Official): https://www.youtube.com/@AndroidDevelopers
+ *       - Stevdza-San: https://www.youtube.com/@StevdzaSan
+ *       - freeCodeCamp.org: https://www.youtube.com/@freecodecamp
+ *
+ *    D. ROADMAPS & REFERENCE CHEAT SHEETS:
+ *       - Android Developer Roadmap: https://roadmap.sh/android
+ *       - Compose Academy: https://compose.academy
+ *       - ProAndroidDev: https://proandroiddev.com
+ *
+ * ====================================================================================
+ * 4. PRACTICE MINI-PROJECTS:
+ *
+ *    - Project 1: Pure Kotlin Console App using .filter and .find on a List.
+ *    - Project 2: Counter & Text Reverser in Compose (State Hoisting & Callbacks).
+ *    - Project 3: Live Filter Grid / List in Compose (Search Bar + LazyVerticalGrid).
  * ====================================================================================
  */
+
 package com.example.sample
 
 import androidx.compose.foundation.background
